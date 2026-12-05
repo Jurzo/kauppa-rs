@@ -140,9 +140,11 @@ mod fixtures {
 
         /// `(name, name_key, position)` of one row of `table`.
         pub(super) async fn row(&self, table: &str, id: Uuid) -> (String, Option<String>, i64) {
-            sqlx::query_as(&format!(
+            // `table` is a test's own constant (sqlx 0.9: dynamic SQL is
+            // asserted safe).
+            sqlx::query_as(sqlx::AssertSqlSafe(format!(
                 "SELECT name, name_key, position FROM {table} WHERE id = ?1"
-            ))
+            )))
             .bind(id.to_string())
             .fetch_one(&self.raw)
             .await
@@ -150,7 +152,7 @@ mod fixtures {
         }
 
         pub(super) async fn count(&self, table: &str) -> i64 {
-            sqlx::query_scalar(&format!("SELECT COUNT(*) FROM {table}"))
+            sqlx::query_scalar(sqlx::AssertSqlSafe(format!("SELECT COUNT(*) FROM {table}")))
                 .fetch_one(&self.raw)
                 .await
                 .expect("count rows")
@@ -213,9 +215,11 @@ async fn matches_sql_backfill() {
         "Herkut & Sipsit",
     ];
     for name in samples {
-        let sql: String = sqlx::query_scalar(&format!(
+        // A constant expression, the name bound (sqlx 0.9: dynamic SQL is
+        // asserted safe).
+        let sql: String = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
             "SELECT {SQL_BACKFILL_KEY} FROM (SELECT ?1 AS name)"
-        ))
+        )))
         .bind(name)
         .fetch_one(&db.raw)
         .await
