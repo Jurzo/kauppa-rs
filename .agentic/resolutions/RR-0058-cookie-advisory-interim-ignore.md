@@ -5,11 +5,11 @@
 id: RR-0058
 closes: CRP-0058
 mission: MB-0073
-decided_by: "<resolver's GitHub handle, e.g. @Jurzo>"
+decided_by: "@Jurzo"
 role: platform
 risk_tier: low
-decided_at: <RFC 3339 UTC time of signing, e.g. 2026-12-05T00:00:00Z>
-status: <approved | rejected>
+decided_at: 2026-12-05t12:12:00z
+status: approved
 superseded_by: null
 rolls_back_into:
   - .agentic/missions/MB-0073-cookie-advisory-interim-ignore.md
@@ -49,7 +49,7 @@ Does not cover:
 
 ## Approvals and authority
 
-<resolver> as platform.
+@Jurzo as platform.
 
 ## Linked artifacts and evidence
 
