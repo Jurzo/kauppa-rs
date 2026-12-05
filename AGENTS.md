@@ -38,7 +38,7 @@ no SPA.
 | Agentic artifacts | `.agentic/` | Human-owned governance. |
 
 **Tech stack.** Rust 2024 edition · Tokio · actix-web 4 · actix-session + actix-identity ·
-sqlx (SQLite, runtime-tokio-rustls) · handlebars 6 · htmx 2 · tracing + tracing-actix-web ·
+sqlx 0.9 (bundled SQLite) · handlebars 6 · htmx 2 · tracing + tracing-actix-web ·
 argon2 (password hashing) · thiserror / anyhow.
 
 **Agent role.** Execute delegated changes inside the gates in
