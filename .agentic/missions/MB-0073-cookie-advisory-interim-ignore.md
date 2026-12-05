@@ -32,7 +32,7 @@ autonomy:
   may_decide:
     - "the wording of the `deny.toml` comment and reason"
   escalate:
-    - { when: "the fix path and its review date: an interim ignore now, or waiting for a fixed actix-session (owner, 2026-12-05: an interim ignore with a follow-up date; the date is RR-0058's)", to: platform-owner }
+    - { when: "the fix path and its review date: an interim ignore now, or waiting for a fixed actix-session (decided: RR-0058, an interim ignore, review by 2027-02-28)", to: platform-owner }
     - { when: "the exposure assessment, if anything is found that forks the server process or runs the app under a pre-forking supervisor", to: security }
   forbidden:
     - "change a `Cargo.toml`, `Cargo.lock` or `rust-toolchain.toml`"
@@ -43,7 +43,7 @@ runbook: .agentic/runbooks/dependency-bump.md@v1
 mentorship:
   - AGENTS.md@v1
   - .agentic/mentorship/security.md@v1
-resolutions: []
+resolutions: [RR-0058]
 ---
 ```
 
@@ -84,9 +84,9 @@ opened since 2026-11-30 (#151, #152, #153, #154; first failing run
 
 ## Conceptual plan
 
-1. **Clarify (S1).** CRP-0058: the fix path and the review date (platform).
-   The owner chose an interim ignore with a follow-up date (2026-12-05);
-   RR-0058 records the date.
+1. **Done (2026-12-05): Clarify (S1).** CRP-0058: the fix path and the
+   review date (platform). The owner chose an interim ignore with a
+   follow-up date; RR-0058 (approved 2026-12-05) sets review by 2027-02-28.
 2. The `deny.toml` entry, in a commit of its own (P1, P2).
 3. Re-check the exposure in the PR (P3); the usual gates.
 4. Then the blocked Dependabot PRs re-run `cargo deny`.
