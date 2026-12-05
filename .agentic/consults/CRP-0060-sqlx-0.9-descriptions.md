@@ -8,7 +8,7 @@ owner: "@juuso-kalliomaki"
 target_role: platform
 risk_tier: low
 urgency: low
-state: open
+state: answered
 runbook_trigger: "AGENTS.md → Lifecycle (any agent-proposed change to AGENTS.md goes through a CRP and closes in an RR; Mentorship Pack changes → owner); feature.md escalation trigger `AGENTS.md`; a `Cargo.toml` comment (platform-owner, as in CRP-0042)"
 ---
 ```
@@ -128,3 +128,11 @@ Rollback plan: revert the roll-back commit.
   `sqlx-macros-core v0.9.1`.
 - `AGENTS.md:40-42` and the workspace manifest's versions, compared
   2026-12-05.
+
+## Owner's answer (2026-12-05)
+
+"Option A, Q2 ok": Q1 A (`AGENTS.md` line 41 → "sqlx 0.9 (bundled
+SQLite)"); Q2 as proposed (the sha2 comment in
+`crates/kauppa-core/Cargo.toml`).
+
+Recorded in RR-0060 (scaffold; the owner signs).
