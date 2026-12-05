@@ -30,7 +30,7 @@ autonomy:
   may_decide:
     - "the name of the job that decides whether the flows run, and how it lists the PR's changed files (git, no new action)"
   escalate:
-    - { when: "required or not, and how a PR outside the paths still gets the check (amends RR-0041 sub-answer 3) (owner, 2026-12-05: required; the mechanism is RR-0059's)", to: platform-owner }
+    - { when: "required or not, and how a PR outside the paths still gets the check (amends RR-0041 sub-answer 3) (decided: RR-0059, required; Option A, a paths job with the browser job skipped when no path matched)", to: platform-owner }
     - { when: "the flows fail or flake on `main` after the change", to: platform-owner }
   forbidden:
     - "change the flows, `run.sh`, or the path list"
@@ -40,7 +40,7 @@ autonomy:
 runbook: .agentic/runbooks/feature.md@v1
 mentorship:
   - AGENTS.md@v1
-resolutions: []
+resolutions: [RR-0059]
 ---
 ```
 
@@ -68,8 +68,9 @@ owner revisits after two weeks of runs"; MB-0047's pack, follow-up about
 
 ## Conceptual plan
 
-1. **Clarify (S1).** CRP-0059: required (owner, 2026-12-05), and the
-   mechanism (platform). RR-0059 amends RR-0041 sub-answer 3.
+1. **Done (2026-12-05): Clarify (S1).** CRP-0059: required (owner), and
+   the mechanism (platform). RR-0059 (approved 2026-12-05) chooses Option A
+   and amends RR-0041 sub-answer 3.
 2. `browser.yml`: run on every pull request; a first job lists the PR's
    changed files with git and says whether one is under the paths; the
    browser job `needs` it and runs only then. Pushes to `main` always run.
