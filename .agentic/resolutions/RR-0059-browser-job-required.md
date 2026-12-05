@@ -32,7 +32,8 @@ require check"). This amends RR-0041 sub-answer 3.
    names a file under RR-0041 sub-answer 3's paths (`templates/`,
    `assets/`, `crates/kauppa-web/`, `tests/browser/`, `scripts/browser/`,
    `.github/workflows/browser.yml`); on a push to `main` it always does.
-   The browser job `needs` it and runs only then; otherwise it is skipped.
+   The browser job `needs` it and runs then, or when the paths job failed;
+   otherwise it is skipped.
 3. **Unchanged:** the paths, the browser job's steps, the pins, the
    `permissions: contents: read`, the concurrency group.
 
@@ -74,9 +75,10 @@ Does not cover:
 1. **Protection last.** The check is required only once the workflow
    change is on `main`, so no open PR waits for a check its workflow
    can't report.
-2. **Fail loudly.** The paths job has no fallback: if it can't list the
-   changed files it fails, so the browser job is skipped only when no
-   path matched.
+2. **Fail safe.** The paths job has no fallback: if it can't list the
+   changed files it fails, and the browser job then runs the flows. The
+   browser job is skipped only when the paths job succeeded and found no
+   path (a skipped job passes branch protection).
 3. **Paths stay in step.** A change to the path list amends RR-0041
    sub-answer 3 through a consult, and updates the paths job's list.
 

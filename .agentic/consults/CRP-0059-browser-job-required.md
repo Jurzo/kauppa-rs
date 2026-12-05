@@ -37,7 +37,7 @@ does a pull request outside its paths still report it?
 out the PR's merge commit with `fetch-depth: 2` and lists
 `git diff --name-only HEAD^1 HEAD`; it outputs `run=true` when a file is
 under one of RR-0041's paths (always on a push to `main`). The browser
-job `needs` it with `if: needs.<job>.outputs.run == 'true'`.
+job `needs` it and runs when it says so or when it failed.
 
 - Pros:
   - Every PR reports the check; outside the paths it's skipped in a few
@@ -46,8 +46,10 @@ job `needs` it with `if: needs.<job>.outputs.run == 'true'`.
     `actions/checkout` only), no new permission.
 - Cons:
   - One small extra job on every PR (a checkout of two commits).
-- Risk: low. If the paths job broke, the browser job would be skipped,
-  not failed: the paths job fails loudly instead (`set -e`, no default).
+- Risk: low. A skipped job passes branch protection, so a broken paths
+  job must not skip the flows: the browser job runs when the paths job
+  didn't succeed (`!cancelled() && (needs.paths.result != 'success' ||
+  run == 'true')`).
 - Cost / timeline: one workflow commit, then the protection change.
 
 ### Option B — Required; the job always starts and skips its steps inside
