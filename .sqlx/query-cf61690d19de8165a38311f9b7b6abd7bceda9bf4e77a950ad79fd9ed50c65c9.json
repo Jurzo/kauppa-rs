@@ -6,17 +6,35 @@
       {
         "name": "favorites: bool",
         "ordinal": 0,
-        "type_info": "Integer"
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_shares",
+            "name": "favorites"
+          }
+        }
       },
       {
         "name": "recipes: bool",
         "ordinal": 1,
-        "type_info": "Integer"
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_shares",
+            "name": "recipes"
+          }
+        }
       },
       {
         "name": "display_name",
         "ordinal": 2,
-        "type_info": "Text"
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "display_name"
+          }
+        }
       }
     ],
     "parameters": {
