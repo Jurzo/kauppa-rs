@@ -26,7 +26,7 @@ autonomy:
   may_decide:
     - "the wording of the comment above the ignore"
   escalate:
-    - { when: "ignoring sha2 minor updates in `dependabot.yml`, RR-0032's configuration (owner, 2026-12-05: \"Go with the recommended approach for #162\"; the exact entry is RR-0061's)", to: platform-owner }
+    - { when: "ignoring sha2 minor updates in `dependabot.yml`, RR-0032's configuration (decided: RR-0061, Option A: an ignore for sha2 `version-update:semver-minor` in the cargo entry)", to: platform-owner }
     - { when: "the next cargo group PR is still inconsistent or holds a release inside the cooldown", to: platform-owner }
   forbidden:
     - "change a `Cargo.toml`, `Cargo.lock` or `deny.toml`"
@@ -35,7 +35,7 @@ autonomy:
 runbook: .agentic/runbooks/feature.md@v1
 mentorship:
   - AGENTS.md@v1
-resolutions: []
+resolutions: [RR-0061]
 ---
 ```
 
@@ -66,7 +66,8 @@ through a consult).
 
 ## Conceptual plan
 
-1. **Clarify (S1).** CRP-0061: the exact `ignore` entry (platform); RR-0061.
+1. **Done (2026-12-05): Clarify (S1).** CRP-0061: the exact `ignore` entry
+   (platform); RR-0061 approved 2026-12-05 (Option A).
 2. The `dependabot.yml` change, in a commit of its own (P1).
 3. The next cargo group PR (Monday's run, or a re-run after the config
    change): its contents and checks recorded (P2).
