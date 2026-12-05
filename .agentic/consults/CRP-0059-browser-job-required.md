@@ -33,10 +33,10 @@ does a pull request outside its paths still report it?
 
 ### Option A — Required; a paths job decides, the browser job is skipped when nothing matched (recommended)
 
-`on: pull_request` without `paths:`. A first job (`browser paths`) checks
-out the PR's merge commit with `fetch-depth: 2` and lists
-`git diff --name-only HEAD^1 HEAD`; it outputs `run=true` when a file is
-under one of RR-0041's paths (always on a push to `main`). The browser
+`on: pull_request` without `paths:`. A first job (`browser paths`),
+written as `deploy.yml`'s `changes` job is, lists
+`git diff --name-only <PR base SHA> <merge commit>` and outputs `run=true`
+when a file is under one of RR-0041's paths (always on a push to `main`). The browser
 job `needs` it and runs when it says so or when it failed.
 
 - Pros:
@@ -44,6 +44,9 @@ job `needs` it and runs when it says so or when it failed.
     seconds, and a skipped job satisfies branch protection.
   - The same paths and steps as today; no new action (the pinned
     `actions/checkout` only), no new permission.
+  - The repository's own idiom: the required `image build, smoke tests,
+    push (main)` check is skipped the same way when a PR doesn't touch
+    the image's inputs.
 - Cons:
   - One small extra job on every PR (a checkout of two commits).
 - Risk: low. A skipped job passes branch protection, so a broken paths
@@ -112,7 +115,9 @@ revert the workflow commit.
   `enforce_admins: false`.
 - **Skipped jobs pass:** `Merge-Readiness evidence` is required and is
   skipped on Dependabot PRs (no `agent-authored` label); #149 shows it
-  skipped and the PR `CLEAN`.
+  skipped and the PR `CLEAN`. `image build, smoke tests, push (main)` is
+  required and skipped by `deploy.yml`'s `changes` job on PRs that don't
+  touch the image (#149 again).
 
 ## Owner's answer (2026-12-05)
 

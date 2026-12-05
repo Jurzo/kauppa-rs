@@ -27,8 +27,8 @@ require check"). This amends RR-0041 sub-answer 3.
    The other eight checks, `strict`, `enforce_admins` and code-owner
    reviews stay as they are.
 2. **Every PR reports it.** `browser.yml` runs on every pull request and
-   every push to `main`. A first job checks out the PR's merge commit
-   (`fetch-depth: 2`) and outputs whether `git diff --name-only HEAD^1 HEAD`
+   every push to `main`. A first job, written as `deploy.yml`'s `changes`
+   job is, outputs whether `git diff --name-only <PR base SHA> <merge commit>`
    names a file under RR-0041 sub-answer 3's paths (`templates/`,
    `assets/`, `crates/kauppa-web/`, `tests/browser/`, `scripts/browser/`,
    `.github/workflows/browser.yml`); on a push to `main` it always does.
@@ -51,7 +51,8 @@ Does not cover:
   it back for didn't show.
 - A path filter in `on:` never reports on a PR outside the paths, so a
   required check would block it; a job skipped by its `if:` reports and
-  passes.
+  passes. The required `image build, smoke tests, push (main)` check
+  already works this way (`deploy.yml`'s `changes` job).
 - Rejected: steps skipped inside one job (B: every step conditioned, and
   "success" when nothing ran); flows on every PR (C: changes the paths,
   minutes on every documentation and Dependabot PR); not required (D).
