@@ -54,6 +54,9 @@ sqlx = { version = "0.9", default-features = false, features = [
     "runtime-tokio",
     "tls-rustls",
     "sqlite-bundled",
+    # sqlx 0.8 always built SQLite with unlock_notify; 0.9 makes it a
+    # feature. The tests' shared-cache in-memory pools need it.
+    "sqlite-unlock-notify",
     "macros",
     "migrate",
     "chrono",
