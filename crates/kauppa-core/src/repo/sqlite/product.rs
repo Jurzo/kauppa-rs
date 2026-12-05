@@ -195,7 +195,7 @@ impl ProductRepo for SqlitePool {
                                   WHERE p.owner_id = ?2 AND p.category_id = ?1),
                     updated_at = ?3
                 WHERE owner_id = ?2 AND name_key = ?4 AND is_favorite = 0
-              RETURNING id, owner_id, name, category_id, position, is_favorite AS "is_favorite: bool",
+              RETURNING id, owner_id, name, category_id AS "category_id?", position, is_favorite AS "is_favorite: bool",
                         created_at AS "created_at: DateTime<Utc>", updated_at AS "updated_at: DateTime<Utc>""#,
             category,
             owner,
@@ -225,7 +225,7 @@ impl ProductRepo for SqlitePool {
                      1, ?4, ?4
                 FROM categories c
                 WHERE c.id = ?5 AND c.owner_id = ?2
-              RETURNING id, owner_id, name, category_id, position, is_favorite AS "is_favorite: bool",
+              RETURNING id, owner_id, name, category_id AS "category_id?", position, is_favorite AS "is_favorite: bool",
                         created_at AS "created_at: DateTime<Utc>", updated_at AS "updated_at: DateTime<Utc>""#,
             new_id,
             owner,
@@ -336,7 +336,7 @@ impl ProductRepo for SqlitePool {
             ProductRow,
             r#"UPDATE products SET name = ?1, name_key = ?5, updated_at = ?2
                 WHERE id = ?3 AND owner_id = ?4
-              RETURNING id, owner_id, name, category_id, position, is_favorite AS "is_favorite: bool",
+              RETURNING id, owner_id, name, category_id AS "category_id?", position, is_favorite AS "is_favorite: bool",
                         created_at AS "created_at: DateTime<Utc>", updated_at AS "updated_at: DateTime<Utc>""#,
             name,
             now,
@@ -411,7 +411,7 @@ impl ProductRepo for SqlitePool {
                                   WHERE p.owner_id = ?2 AND p.category_id = ?1),
                     updated_at = ?3
                 WHERE id = ?4 AND owner_id = ?2
-              RETURNING id, owner_id, name, category_id, position, is_favorite AS "is_favorite: bool",
+              RETURNING id, owner_id, name, category_id AS "category_id?", position, is_favorite AS "is_favorite: bool",
                         created_at AS "created_at: DateTime<Utc>", updated_at AS "updated_at: DateTime<Utc>""#,
             category,
             owner,
@@ -482,7 +482,7 @@ impl ProductRepo for SqlitePool {
                         ELSE position END,
                     updated_at = ?6
                 WHERE id = ?7 AND owner_id = ?5
-              RETURNING id, owner_id, name, category_id, position, is_favorite AS "is_favorite: bool",
+              RETURNING id, owner_id, name, category_id AS "category_id?", position, is_favorite AS "is_favorite: bool",
                         created_at AS "created_at: DateTime<Utc>", updated_at AS "updated_at: DateTime<Utc>""#,
             name,
             key,
@@ -799,7 +799,7 @@ impl ProductRepo for SqlitePool {
                                   WHERE p.owner_id = ?2 AND p.category_id = ?1),
                     updated_at = ?3
                 WHERE id = ?4 AND owner_id = ?2 AND category_id = ?1
-              RETURNING id, owner_id, name, category_id, position, is_favorite AS "is_favorite: bool",
+              RETURNING id, owner_id, name, category_id AS "category_id?", position, is_favorite AS "is_favorite: bool",
                         created_at AS "created_at: DateTime<Utc>", updated_at AS "updated_at: DateTime<Utc>""#,
             category,
             owner,

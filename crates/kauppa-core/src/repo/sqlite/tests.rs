@@ -259,3 +259,24 @@ async fn rollback_journal_database_switches_to_wal() {
         .collect();
     assert_eq!(items, ["Leipä", "Juusto", "Kahvi"]);
 }
+
+/// MB-0041 P1: the SQLite the app links is 3.54.0 or later, so
+/// RUSTSEC-2026-0459 (uninitialised page-cache memory read through a crafted
+/// `-wal` with another page size) no longer applies.
+#[tokio::test]
+async fn sqlite_version_patched() {
+    let db = TempDb::new();
+    let pool = file_pool(&db).await;
+    let version: String = sqlx::query_scalar("select sqlite_version()")
+        .fetch_one(&pool.inner)
+        .await
+        .expect("read sqlite_version()");
+    let parts: Vec<u32> = version
+        .split('.')
+        .map(|part| part.parse().expect("numeric version part"))
+        .collect();
+    assert!(
+        parts.as_slice() >= [3, 54, 0].as_slice(),
+        "SQLite {version} is before 3.54.0 (RUSTSEC-2026-0459)"
+    );
+}
