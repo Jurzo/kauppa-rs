@@ -109,3 +109,10 @@ To be applied after this record is signed, with the owner's OK:
 ## Supersession and history
 
 Status: active once signed. Supersedes nothing.
+
+- 2026-12-05: sub-answer 3 amended by RR-0059 (closes CRP-0059), for MB-0074.
+  It now reads: "`browser (Playwright, Chromium)` is a required check. It
+  runs on every pull request: a paths job says whether the PR touches
+  `templates/`, `assets/`, `crates/kauppa-web/`, `tests/browser/`,
+  `scripts/browser/` or the job's workflow, and the browser job is skipped
+  when it doesn't. Every push to `main` runs it."
