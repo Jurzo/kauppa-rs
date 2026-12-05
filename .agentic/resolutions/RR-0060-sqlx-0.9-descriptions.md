@@ -5,11 +5,11 @@
 id: RR-0060
 closes: CRP-0060
 mission: MB-0041
-decided_by: "<resolver's GitHub handle, e.g. @Jurzo>"
+decided_by: "@Jurzo"
 role: platform
 risk_tier: low
-decided_at: <RFC 3339 UTC time of signing, e.g. 2026-12-05T00:00:00Z>
-status: <approved | rejected>
+decided_at: 2026-12-05t12:35:00z
+status: approved
 superseded_by: null
 rolls_back_into:
   - AGENTS.md
@@ -59,7 +59,7 @@ Does not cover:
 
 ## Approvals and authority
 
-<resolver> as owner (Q1, a Mentorship Pack) and platform (Q2).
+@Jurzo as owner (Q1, a Mentorship Pack) and platform (Q2).
 
 ## Linked artifacts and evidence
 
