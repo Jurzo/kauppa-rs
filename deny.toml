@@ -8,6 +8,10 @@ ignore = [
     # RR-0051 (MB-0063): interim, until a later mission replaces chrono.
     # Review by 2027-02-28. Names this one advisory only.
     { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no known vulnerability; a later mission replaces it. RR-0051, review by 2027-02-28." },
+    # RR-0058 (MB-0073): interim, until an actix-session release takes cookie
+    # >= 0.18.3. The app never forks. Review by 2027-02-28. Names this one
+    # advisory only.
+    { id = "RUSTSEC-2026-0594", reason = "cookie private-cookie nonce reuse after fork; the app never forks; no actix-session release takes cookie >= 0.18.3 yet. RR-0058, review by 2027-02-28." },
 ]
 
 [licenses]
