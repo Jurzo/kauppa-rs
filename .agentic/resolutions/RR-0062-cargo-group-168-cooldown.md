@@ -5,11 +5,11 @@
 id: RR-0062
 closes: CRP-0062
 mission: MB-0075
-decided_by: "<resolver's GitHub handle, e.g. @Jurzo>"
+decided_by: "@Jurzo"
 role: platform
 risk_tier: low
-decided_at: <RFC 3339 UTC time of signing, e.g. 2026-12-09T00:00:00Z>
-status: <approved | rejected>
+decided_at: 2026-12-09t16:29:00z
+status: approved
 superseded_by: null
 rolls_back_into:
   - .agentic/missions/MB-0075-dependabot-sha2-ignore.md
@@ -46,7 +46,7 @@ Does not cover:
 
 ## Approvals and authority
 
-<resolver> as platform.
+@Jurzo as platform.
 
 ## Linked artifacts and evidence
 
