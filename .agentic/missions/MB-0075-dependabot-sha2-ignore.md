@@ -27,7 +27,7 @@ autonomy:
     - "the wording of the comment above the ignore"
   escalate:
     - { when: "ignoring sha2 minor updates in `dependabot.yml`, RR-0032's configuration (decided: RR-0061, Option A: an ignore for sha2 `version-update:semver-minor` in the cargo entry)", to: platform-owner }
-    - { when: "the next cargo group PR is still inconsistent or holds a release inside the cooldown", to: platform-owner }
+    - { when: "the next cargo group PR is still inconsistent or holds a release inside the cooldown (decided: RR-0062, Option A: #168, whose lockfile takes actix-web 4.21.0 inside the cooldown, merges on or after 2026-12-11T14:13Z)", to: platform-owner }
   forbidden:
     - "change a `Cargo.toml`, `Cargo.lock` or `deny.toml`"
     - "change RR-0032's classes, conditions, cooldown, groups or schedules"
@@ -35,7 +35,7 @@ autonomy:
 runbook: .agentic/runbooks/feature.md@v1
 mentorship:
   - AGENTS.md@v1
-resolutions: [RR-0061]
+resolutions: [RR-0061, RR-0062]
 ---
 ```
 
@@ -69,8 +69,10 @@ through a consult).
 1. **Done (2026-12-05): Clarify (S1).** CRP-0061: the exact `ignore` entry
    (platform); RR-0061 approved 2026-12-05 (Option A).
 2. The `dependabot.yml` change, in a commit of its own (P1).
-3. The next cargo group PR (Monday's run, or a re-run after the config
-   change): its contents and checks recorded (P2).
+3. **Done (2026-12-09):** The next cargo group PR (Monday's run, or a
+   re-run after the config change): its contents and checks recorded (P2).
+   #168 held a release inside the cooldown: CRP-0062; RR-0062 approved
+   2026-12-09 (Option A, #168 merges after the cooldown).
 
 ## Validation plan
 
