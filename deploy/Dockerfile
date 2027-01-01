@@ -13,7 +13,7 @@
 # (scripts/agentic/check_workflows.sh; RR-0032 constraint 2).
 
 # --- builder: release build of the kauppa-web binary -----------------------
-FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS builder
+FROM rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS builder
 
 WORKDIR /build
 
@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     && install -D -m 0755 target/release/kauppa-web /out/kauppa-web
 
 # --- runtime: the binary only, as a non-root user ---------------------------
-FROM debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 # The container user. The droplet's cloud-init creates the data directory
 # with this uid (deploy/terraform/cloud-init.yaml.tftpl); keep them equal.
